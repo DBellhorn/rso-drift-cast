@@ -15,10 +15,10 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Trade+Winds&display=swap" rel="stylesheet">
 
-        <link rel="stylesheet" href="styles.css" />
-
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+        <link rel="stylesheet" href="styles.css" />
     </head>
     <body>
         <a name="page_top"></a>
@@ -32,6 +32,9 @@
             <div class="progress-circle active">1</div>
             <div class="progress-circle">2</div>
             <div class="progress-circle">3</div>
+        </div>
+        <div>
+            <h3 id="status-display">Let's get started!</h3>
         </div>
         <div id="data-entry-section">
             <div id="detail-card-container" class="detail-card-one">
@@ -95,11 +98,11 @@
                     </div>
                 </div>
                 <div class="detail-card" id="details-draw">
-                    <h3 class="detail-card-title">Draw Options</h3>
+                    <h3 class="detail-card-title">Map Options</h3>
                     <div id="map-options-container">
                         <div class="map-options-sub-container">
                             <div class="map-option-selector-container">
-                                <label for="weather-model-select" class="map-option-label">Model</label>
+                                <label for="weather-model-select" class="map-option-label">Weather Model</label>
                                 <select name="weather-model-select" id="weather-model-select" class="map-option-select">
                                     <option value="weather-model-auto">Best Match</option>
                                     <option value="weather-model-ecmwf">ECMWF</option>
@@ -125,8 +128,6 @@
                                     <option value="kml-marker-no-label" selected>No Labels</option>
                                 </select>
                             </div>
-                        </div>
-                        <div class="map-options-sub-container">
                             <div class="map-option-selector-container">
                                 <label for="kml-shape-select" class="map-option-label">Shapes</label>
                                 <select name="kml-shape-select" id="kml-shape-select" class="map-option-select">
@@ -155,9 +156,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-        <div>
-            <h3 id="status-display" hidden>Let's get started!</h3>
         </div>
         <div id="wind-altitude-display"></div>
         <script type="module" src="main.js"></script>
