@@ -1015,7 +1015,7 @@ async function hideMapPreview() {
  */
 window.onload = () => {
     // Print a version into the log to help keep track between iterations.
-    console.log('GPS DriftCast - RSO Edition 0.5');
+    console.log('GPS DriftCast - RSO Edition 0.5.1');
 
     let launchDate = new Date();
     let launchStartHour = launchDate.getHours();
