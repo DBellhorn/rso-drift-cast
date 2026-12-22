@@ -5,7 +5,7 @@
     --weathercock-grid-min-width: 110px;
 
     --detail-card-width: 960px;
-    --detail-card-height: 1200px;
+    --detail-card-height: 1120px;
 
     --progress-none: lightgray;
     --progress-done: skyblue;
@@ -104,9 +104,6 @@ h1 {
 #detail-card-container {
     display: flex;
     position: relative;
-    /* top: 0; */
-    /* left: 0; */
-    /* left: calc(calc(-2 * var(--detail-card-width) - 1.5em)); */
     flex-direction: row;
     justify-content: center;
     column-gap: 1em;
@@ -146,7 +143,7 @@ fieldset {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  margin: 0.5rem 0;
+  margin: 0;
 }
 
 .detail-card-btn-container-one {
@@ -472,6 +469,35 @@ caption {
     transform: rotate(350deg);
 }
 
+#map-options-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.map-options-sub-container {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.map-option-selector-container {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    padding: 0.25em;
+    margin: 0.25em;
+    border: 1px solid black;
+    border-radius: 0.25em;
+}
+
+.map-option-label {
+    padding-right: 0.5em;
+}
+
 #map-wrapper {
     width: 100%;
     display: flex;
@@ -481,8 +507,33 @@ caption {
 }
 
 #map {
-    height: 80vh;
-    width: 80vw;
+    height: 960px;
+    width: 960px;
+}
+
+.leaflet-tooltip {
+    padding-top: 0px;
+    padding-bottom: 0px;
+    background-color: rgb(255 255 255 / 50%);
+}
+
+.leaflet-tooltip > p {
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
+
+.leaflet-tooltip-top:before {
+	border-top-color: rgb(255 255 255 / 50%);
+}
+.leaflet-tooltip-bottom:before {
+	border-bottom-color: rgb(255 255 255 / 50%);
+}
+.leaflet-tooltip-left:before {
+	border-left-color: rgb(255 255 255 / 50%);
+}
+.leaflet-tooltip-right:before {
+	border-right-color: rgb(255 255 255 / 50%);
 }
 
 /*

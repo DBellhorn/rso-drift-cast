@@ -560,8 +560,12 @@ class LeafletLandingArea {
             const labelLocation = this.#landingCluster.centerLocation();
 
             // Create the apogee tooltip.
-            this.#apogeeTooltip = L.tooltip()
-                .setLatLng([labelLocation.latitude, labelLocation.longitude])
+            this.#apogeeTooltip = L.tooltip(
+                [labelLocation.latitude, labelLocation.longitude],
+                {
+                    opacity: 1.0,
+                    className: 'landing-area-label'
+                })
                 .setContent(`<p>${this.#apogee} ft</p>`)
                 .addTo(map);
         }
@@ -572,6 +576,10 @@ class LeafletLandingArea {
         if (null !== this.#landingArea) {
             this.#landingArea.remove();
             this.#landingArea = null;
+        }
+        if (null !== this.#apogeeTooltip) {
+            this.#apogeeTooltip.remove();
+            this.#apogeeTooltip = null;
         }
     }
 
@@ -669,7 +677,7 @@ function getLaunchSiteLocation() {
 function updateStatusDisplay(statusMessage) {
     statusDisplayElement.textContent = statusMessage;
     statusDisplayElement.hidden = false;
-    statusDisplayElement.scrollIntoView({ behavior: "instant", block: "end" });
+    //statusDisplayElement.scrollIntoView({ behavior: "instant", block: "end" });
 }
 
 /**
@@ -910,32 +918,33 @@ async function updateMapDisplay(forceNewDriftResults = false) {
 
     if (null === map_preview) {
         // Initialize the map display
-        map_preview = L.map('map').setView([launchLocation.latitude, launchLocation.longitude], 13);
+        map_preview = L.map('map').setView([launchLocation.latitude, launchLocation.longitude], 16);
 
-        // Add a tile layer with OpenStreetMap data
-        osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        // Add a tile layer with USGS satellite imagery
+        imageryLayer = L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}', {
+            maxNativeZoom: 16,
+            attribution: 'Tiles courtesy of the <a href="https://usgs.gov/">U.S. Geological Survey</a>'
         });
-        osmLayer.addTo(map_preview);
+        imageryLayer.addTo(map_preview);
 
         // Add a tile layer with USGS topgraphic data
         topoLayer = L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}', {
-            maxZoom: 16,
+            maxNativeZoom: 16,
             attribution: 'Tiles courtesy of the <a href="https://usgs.gov/">U.S. Geological Survey</a>'
         });
 
-        // Add a tile layer with USGS satellite imagery
-        imageryLayer = L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/tile/{z}/{y}/{x}', {
-            maxZoom: 16,
-            attribution: 'Tiles courtesy of the <a href="https://usgs.gov/">U.S. Geological Survey</a>'
+        // Add a tile layer with OpenStreetMap data
+        osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         });
+        //osmLayer.addTo(map_preview);
 
         // Create a layer selector within the map object
         baseMaps = {
-            'Streets': osmLayer,
+            'Imagery': imageryLayer,
             'Terrain': topoLayer,
-            'Imagery': imageryLayer
+            'Streets': osmLayer
         };
         L.control.layers(baseMaps).addTo(map_preview);
     }
@@ -1053,7 +1062,7 @@ async function hideMapPreview() {
  */
 window.onload = () => {
     // Print a version into the log to help keep track between iterations.
-    console.log('GPS DriftCast - RSO Edition 0.5.2');
+    console.log('GPS DriftCast - RSO Edition 0.5.3');
 
     let launchDate = new Date();
     let launchStartHour = launchDate.getHours();
