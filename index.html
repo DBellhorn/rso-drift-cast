@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width">
-        <title>GPS DriftCast</title>
+        <title>RSO DriftCast</title>
 
         <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
         <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
@@ -27,6 +27,12 @@
             <span class="sub-title">RSO Edition</span>
             <p class="attribute">Weather data provided by <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
         </header>
+        <div class="progress-bar-container">
+            <div class="progress-line" id="progress-line"></div>
+            <div class="progress-circle active">1</div>
+            <div class="progress-circle">2</div>
+            <div class="progress-circle">3</div>
+        </div>
         <div id="data-entry-section">
             <div id="detail-card-container" class="detail-card-one">
                 <div class="detail-card" id="details-event">
@@ -90,52 +96,59 @@
                 </div>
                 <div class="detail-card" id="details-draw">
                     <h3 class="detail-card-title">Draw Options</h3>
-                    <fieldset id="fieldset-weather-options" class="detail-fieldset">
-                        <legend>Weather Options</legend>
-                        <div class="data-input-grid-container">
-                            <label for="weather-model-select" class="recovery_label">Model</label>
-                            <select name="weather-model-select" id="weather-model-select" class="kml-option-select">
-                                <option value="weather-model-auto">Best Match</option>
-                                <option value="weather-model-ecmwf">ECMWF</option>
-                                <option value="weather-model-noaa">GFS/HRRR</option>
-                                <option value="weather-model-icon">ICON</option>
-                            </select>
+                    <div id="map-options-container">
+                        <div class="map-options-sub-container">
+                            <div class="map-option-selector-container">
+                                <label for="weather-model-select" class="map-option-label">Model</label>
+                                <select name="weather-model-select" id="weather-model-select" class="map-option-select">
+                                    <option value="weather-model-auto">Best Match</option>
+                                    <option value="weather-model-ecmwf">ECMWF</option>
+                                    <option value="weather-model-noaa">GFS/HRRR</option>
+                                    <option value="weather-model-icon">ICON</option>
+                                    <option value="weather-model-gem">GEM</option>
+                                </select>
+                            </div>
+                            <div class="map-option-selector-container">
+                                <label for="kml-path-select" class="map-option-label">Paths</label>
+                                <select name="kml-path-select" id="kml-path-select" class="map-option-select">
+                                    <option value="kml-path-ground">Ground</option>
+                                    <option value="kml-path-flight">Flight</option>
+                                    <option value="kml-path-both">Both</option>
+                                    <option value="kml-path-none">None</option>
+                                </select>
+                            </div>
+                            <div class="map-option-selector-container">
+                                <label for="kml-marker-select" class="map-option-label">Markers</label>
+                                <select name="kml-marker-select" id="kml-marker-select" class="map-option-select">
+                                    <option value="kml-marker-none">None</option>
+                                    <option value="kml-marker-time">Times</option>
+                                    <option value="kml-marker-no-label" selected>No Labels</option>
+                                </select>
+                            </div>
                         </div>
-                    </fieldset>
-                    <fieldset id="fieldset-draw-options" class="detail-fieldset">
-                        <legend>Draw Options</legend>
-                        <div class="data-input-grid-container">
-                            <label for="kml-shape-select" class="recovery_label">Shapes</label>
-                            <select name="kml-shape-select" id="kml-shape-select" class="kml-option-select">
-                                <option value="kml-shape-ellipse">Ellipse</option>
-                                <option value="kml-shape-polygon">Polygon</option>
-                                <option value="kml-shape-box">Box</option>
-                                <option value="kml-shape-none">None</option>
-                            </select>
-
-                            <label for="kml-shape-fill-select" class="recovery_label">Fill</label>
-                            <select name="kml-shape-fill-select" id="kml-shape-fill-select" class="kml-option-select">
-                                <option value="kml-shape-fill-solid">Solid</option>
-                                <option value="kml-shape-fill-transparent">Transparent</option>
-                                <option value="kml-shape-fill-none" selected>None</option>
-                            </select>
-
-                            <label for="kml-path-select" class="recovery_label">Paths</label>
-                            <select name="kml-path-select" id="kml-path-select" class="kml-option-select">
-                                <option value="kml-path-ground">Ground</option>
-                                <option value="kml-path-flight">Flight</option>
-                                <option value="kml-path-both">Both</option>
-                                <option value="kml-path-none">None</option>
-                            </select>
-
-                            <label for="kml-marker-select" class="recovery_input">Markers</label>
-                            <select name="kml-marker-select" id="kml-marker-select" class="kml-option-select">
-                                <option value="kml-marker-none">None</option>
-                                <option value="kml-marker-time">Times</option>
-                                <option value="kml-marker-no-label" selected>No Labels</option>
-                            </select>
+                        <div class="map-options-sub-container">
+                            <div class="map-option-selector-container">
+                                <label for="kml-shape-select" class="map-option-label">Shapes</label>
+                                <select name="kml-shape-select" id="kml-shape-select" class="map-option-select">
+                                    <option value="kml-shape-ellipse">Ellipse</option>
+                                    <option value="kml-shape-polygon">Polygon</option>
+                                    <option value="kml-shape-box">Box</option>
+                                    <option value="kml-shape-none">None</option>
+                                </select>
+                            </div>
+                            <div class="map-option-selector-container">
+                                <label for="kml-shape-fill-select" class="map-option-label">Fill</label>
+                                <select name="kml-shape-fill-select" id="kml-shape-fill-select" class="map-option-select">
+                                    <option value="kml-shape-fill-solid">Solid</option>
+                                    <option value="kml-shape-fill-transparent">Transparent</option>
+                                    <option value="kml-shape-fill-none" selected>None</option>
+                                </select>
+                            </div>
                         </div>
-                    </fieldset>
+                    </div>
+                    <div id="map-wrapper">
+                        <div id="map" hidden></div>
+                    </div>
                     <div class="detail-card-btn-container">
                         <button type="button" class="btn-prev" id="btn-draw-prev">Previous</button>
                         <button type="button" class="btn-next" id="btn-save-kml-file" disabled>Save KML File</button>
@@ -147,9 +160,6 @@
             <h3 id="status-display" hidden>Let's get started!</h3>
         </div>
         <div id="wind-altitude-display"></div>
-        <div id="map-wrapper">
-            <div id="map" hidden></div>
-        </div>
         <script type="module" src="main.js"></script>
     </body>
 </html>
