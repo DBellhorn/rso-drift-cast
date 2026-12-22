@@ -6,6 +6,44 @@ import { WindForecastData, getOpenMeteoWindPredictionData } from "./wind.js";
 import { AltitudeDriftResult, driftSimulation } from './drift_simulation.js';
 import { RocketApogee } from './rocket.js';
 
+// Elements representing progress through the data entry process
+const progressLineElement = document.getElementById("progress-line");
+const progressCircleElements = document.querySelectorAll(".progress-circle");
+let activeProgressCircleIndex = 0;
+
+function updateProgressElements(forwardProgress) {
+    if (progressCircleElements.length === 0) {
+        return;
+    }
+
+    if (forwardProgress) {
+        ++activeProgressCircleIndex;
+
+        if (activeProgressCircleIndex >= progressCircleElements.length) {
+            activeProgressCircleIndex = progressCircleElements.length - 1;
+        }
+    } else {
+        --activeProgressCircleIndex;
+
+        if (activeProgressCircleIndex < 0) {
+            activeProgressCircleIndex = 0;
+        }
+    }
+
+    progressCircleElements.forEach((circle, index) => {
+        if (index > activeProgressCircleIndex) {
+            circle.classList.remove('active');
+        } else {
+            circle.classList.add('active');
+        }
+    });
+
+    const activeCircles = document.querySelectorAll(".active");
+    if (activeCircles.length > 0) {
+        progressLineElement.style.width = ((activeCircles.length - 1) / (progressCircleElements.length - 1)) * 100 + '%';
+    }
+}
+
 // Container of all detail cards
 const dataEntrySection = document.getElementById('data-entry-section');
 const detailCardContainer = document.getElementById('detail-card-container');
@@ -1015,7 +1053,7 @@ async function hideMapPreview() {
  */
 window.onload = () => {
     // Print a version into the log to help keep track between iterations.
-    console.log('GPS DriftCast - RSO Edition 0.5.1');
+    console.log('GPS DriftCast - RSO Edition 0.5.2');
 
     let launchDate = new Date();
     let launchStartHour = launchDate.getHours();
@@ -1128,18 +1166,25 @@ window.onload = () => {
         );
     });
 
-    eventNextButton.addEventListener('click', () => { processEventDetails(); });
+    eventNextButton.addEventListener('click', () => {
+        processEventDetails();
+        updateProgressElements(true);
+    });
 
     driftPreviousButton.addEventListener('click', () => {
         windModelForecasts = null;
         launchTimes = null;
         updateWindAtAltitudeDisplay();
+        updateProgressElements(false);
 
         detailCardContainer.classList.remove(driftDetailCardClass);
         detailCardContainer.classList.add(eventDetailCardClass);
     });
 
-    driftNextButton.addEventListener('click', () => { processLaunchAltitudeBands(); });
+    driftNextButton.addEventListener('click', () => {
+        processLaunchAltitudeBands();
+        updateProgressElements(true);
+    });
 
     weatherModelSelect.addEventListener('change', () => {
         updateWindAtAltitudeDisplay();
@@ -1158,6 +1203,7 @@ window.onload = () => {
 
         // Update the winds at altitude display to reflect no altitude bands are currently defined.
         updateWindAtAltitudeDisplay();
+        updateProgressElements(false);
 
         // Re-enable the Drift Detail pane's button.
         driftNextButton.disabled = false;

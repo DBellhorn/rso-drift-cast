@@ -3,8 +3,12 @@
     --fieldset-min-width: 270px;
     --input-min-width: 9em;
     --weathercock-grid-min-width: 110px;
-    --detail-card-width: 275px;
-    --detail-card-height: 380px;
+
+    --detail-card-width: 960px;
+    --detail-card-height: 1200px;
+
+    --progress-none: lightgray;
+    --progress-done: skyblue;
 }
 
 body, input, label, select, table {
@@ -37,6 +41,52 @@ h1 {
 
 .attribute {
     margin: 0.5em;
+}
+
+.progress-bar-container {
+    display: flex;
+    position: relative;
+    margin: 1em auto;
+    width: calc(var(--detail-card-width));
+    max-width: 100%;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.progress-bar-container::before {
+    content: "";
+    position: absolute;
+    background-color: var(--progress-none);
+    height: 4px;
+    width: 100%;
+    z-index: -1;
+}
+
+.progress-line {
+    position: absolute;
+    background-color: var(--progress-done);
+    height: 4px;
+    width: 0;
+    z-index: -1;
+    transition: 0.4s ease;
+}
+
+.progress-circle {
+    background-color: white;
+    border-radius: 50%;
+    height: 1.5em;
+    width: 1.5em;
+    font-size: 1.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--progress-none);
+    transition: 0.4s ease;
+}
+
+.progress-circle.active {
+    border-color: var(--progress-done);
+    border-width: 4px;
 }
 
 #data-entry-section {
@@ -81,20 +131,11 @@ fieldset {
     border-radius: 0.5em;
 }
 
-/*#fieldset_location, #fieldset-times, #fieldset-recovery, #fieldset-altitudes, #fieldset-draw-options {*/
-/*
-.detail-fieldset {
-    width: 100px;
-    min-width: calc(var(--fieldset-min-width) - 1rem);
-    padding: 1rem 0.5rem;
-}
-*/
 .detail-card {
     width: var(--detail-card-width);
     height: var(--detail-card-height);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
 }
 
 .detail-card-title {
