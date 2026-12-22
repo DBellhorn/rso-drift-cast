@@ -439,7 +439,14 @@ async function getOpenMeteoWindPredictionData(launchLocation, launchTimes) {
     const windModelForecasts = new WindForecastData(0);
 
     // Begin forming a request for Open-Meteo's API with the launch location.
-    let fetchRequest = `https://api.open-meteo.com/v1/forecast?latitude=${launchLocation.latitude}&longitude=${launchLocation.longitude}`;
+    let fetchRequest = 'https://';
+
+    // Check if the launch occured more than a week in the past (7 x 24 = 168 hours)
+    if (launchTimes.startHourOffset < -168) {
+        fetchRequest += 'historical-forecast-';
+    }
+
+    fetchRequest += `api.open-meteo.com/v1/forecast?latitude=${launchLocation.latitude}&longitude=${launchLocation.longitude}`;
 
     // Specify the launch's active hours.
     fetchRequest += `&start_hour=${launchTimes.getStartTimeAsISOString()}&end_hour=${launchTimes.getEndTimeAsISOString()}`;
